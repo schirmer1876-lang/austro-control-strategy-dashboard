@@ -1,0 +1,204 @@
+/* ====== Austro Control Strategie-Cockpit (Demo) ====== */
+:root {
+  --red: #c8102e;
+  --red-dark: #9a1b2f;
+  --navy: #11253e;
+  --ink: #1c2733;
+  --muted: #5d6b7a;
+  --line: #e3e8ee;
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --green: #1d8a4f;
+  --green-bg: #e6f4ec;
+  --yellow: #c98a00;
+  --yellow-bg: #fdf3dd;
+  --rot: #c8102e;
+  --rot-bg: #fbe7ea;
+  --blue: #0e4f8a;
+  --radius: 14px;
+  --shadow: 0 1px 3px rgba(17, 37, 62, .07), 0 8px 24px rgba(17, 37, 62, .06);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------- Topbar ---------- */
+.topbar {
+  background: var(--navy);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 12px rgba(0,0,0,.25);
+}
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 24px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark {
+  width: 44px; height: 44px;
+  background: var(--red);
+  border-radius: 10px;
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 17px;
+  letter-spacing: .5px;
+}
+.brand-title { font-weight: 700; font-size: 17px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.brand-sub { font-size: 12.5px; color: #aebccf; margin-top: 1px; }
+.demo-pill {
+  font-size: 11px; font-weight: 600;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.25);
+  padding: 2px 9px; border-radius: 999px;
+  color: #ffd9de;
+}
+.period { text-align: right; }
+.period-label { display: block; font-size: 11px; color: #aebccf; text-transform: uppercase; letter-spacing: .08em; }
+.period-value { font-weight: 700; font-size: 15px; }
+
+.tabs {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+.tab {
+  appearance: none; background: none; border: none;
+  color: #aebccf; font: inherit; font-weight: 600; font-size: 14px;
+  padding: 10px 14px 12px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+.tab:hover { color: #fff; }
+.tab.active { color: #fff; border-bottom-color: var(--red); }
+
+/* ---------- Layout ---------- */
+main { max-width: 1280px; margin: 0 auto; padding: 26px 24px 40px; }
+.view-title { font-size: 21px; font-weight: 800; margin: 0 0 4px; }
+.view-sub { color: var(--muted); margin: 0 0 22px; max-width: 880px; }
+
+.grid { display: grid; gap: 16px; }
+.grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 1000px) { .grid.cols-4 { grid-template-columns: repeat(2, 1fr); } .grid.cols-3 { grid-template-columns: 1fr; } .grid.cols-2 { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .grid.cols-4 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+}
+.card h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
+.card .hint { font-size: 12.5px; color: var(--muted); }
+
+.section { margin-top: 28px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.section-head h2 { font-size: 17px; font-weight: 800; margin: 0; }
+.section-head .hint { font-size: 13px; color: var(--muted); }
+
+/* ---------- Ampeln & Badges ---------- */
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.dot.gruen { background: var(--green); }
+.dot.gelb { background: var(--yellow); }
+.dot.rot { background: var(--rot); }
+
+.badge { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
+.badge.gruen { background: var(--green-bg); color: var(--green); }
+.badge.gelb { background: var(--yellow-bg); color: var(--yellow); }
+.badge.rot { background: var(--rot-bg); color: var(--rot); }
+.badge.neutral { background: #eef2f6; color: var(--muted); }
+.badge.obj { background: #eaf1f8; color: var(--blue); font-weight: 600; cursor: default; }
+
+/* ---------- KPI-Kacheln (Überblick) ---------- */
+.kpi-tile .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.kpi-tile .kpi-value { font-size: 30px; font-weight: 800; margin: 6px 0 2px; }
+.kpi-tile .kpi-value small { font-size: 15px; font-weight: 600; color: var(--muted); }
+.kpi-tile .kpi-target { font-size: 12.5px; color: var(--muted); }
+.kpi-spark { margin-top: 10px; }
+
+/* ---------- Tabellen ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; padding: 8px 10px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- Progress ---------- */
+.bar { height: 8px; background: #e9edf2; border-radius: 999px; overflow: hidden; min-width: 90px; }
+.bar > span { display: block; height: 100%; border-radius: 999px; background: var(--blue); }
+.bar.gruen > span { background: var(--green); }
+.bar.gelb > span { background: var(--yellow); }
+.bar.rot > span { background: var(--rot); }
+.progress-cell { display: flex; align-items: center; gap: 8px; }
+.progress-cell .pct { font-size: 12.5px; font-weight: 600; color: var(--muted); min-width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Strategy Map ---------- */
+.map-wrap { overflow-x: auto; }
+.map-svg { width: 100%; min-width: 860px; height: auto; display: block; }
+.map-node { cursor: pointer; }
+.map-node rect { transition: filter .15s, opacity .2s; }
+.map-node:hover rect { filter: brightness(1.08); }
+.map-node.dim { opacity: .25; }
+.map-edge { transition: opacity .2s; }
+.map-edge.dim { opacity: .08; }
+.map-edge.hot { opacity: 1; }
+.map-detail { margin-top: 14px; }
+.map-detail .empty { color: var(--muted); font-size: 13.5px; }
+.map-legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.map-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: var(--c); }
+
+/* ---------- BSC ---------- */
+.persp-card { border-top: 4px solid var(--pc, var(--blue)); }
+.persp-card .persp-sub { font-size: 12.5px; color: var(--muted); margin: -6px 0 12px; }
+.trend-up::after { content: "▲"; color: var(--green); font-size: 11px; margin-left: 4px; }
+.trend-down::after { content: "▼"; color: var(--rot); font-size: 11px; margin-left: 4px; }
+.trend-flat::after { content: "▬"; color: var(--muted); font-size: 9px; margin-left: 4px; }
+
+/* ---------- OKR ---------- */
+.okr-card { border-left: 4px solid var(--blue); }
+.okr-card.pmo { border-left-color: var(--red); }
+.okr-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.okr-level { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.okr-objective { font-size: 15px; font-weight: 700; margin: 2px 0 10px; }
+.okr-links { margin-bottom: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+.kr-row { display: grid; grid-template-columns: 1fr 180px 70px; gap: 12px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+@media (max-width: 700px) { .kr-row { grid-template-columns: 1fr; gap: 4px; } }
+.kr-text { font-size: 13.5px; }
+.conf { font-size: 11.5px; font-weight: 600; text-align: right; }
+.conf.hoch { color: var(--green); }
+.conf.mittel { color: var(--yellow); }
+.conf.niedrig { color: var(--rot); }
+
+/* ---------- Portfolio ---------- */
+.proj-table-wrap { overflow-x: auto; }
+.proj-name { font-weight: 700; }
+.proj-typ { font-size: 12px; color: var(--muted); }
+.matrix-svg { width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; }
+.bubble { cursor: pointer; transition: opacity .15s; }
+.bubble:hover { opacity: .85; }
+.detail-row td { background: #f8fafc; font-size: 13px; color: var(--muted); }
+
+/* ---------- Footer ---------- */
+.footer { max-width: 1280px; margin: 0 auto; padding: 18px 24px 36px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); }
+.footer-meta { margin-top: 6px; }

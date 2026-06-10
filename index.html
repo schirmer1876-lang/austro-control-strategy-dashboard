@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strategie-Cockpit — Austro Control (Demo) | Strategische Entwicklung &amp; PMO</title>
+  <meta name="description" content="Demonstrations-Dashboard: Balanced Scorecard, OKRs und PMO-Portfolio für Austro Control (fiktive Daten). Erstellt von Sven Schirmer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">AC</div>
+      <div>
+        <div class="brand-title">Strategie-Cockpit <span class="demo-pill">Demo · fiktive Daten</span></div>
+        <div class="brand-sub">Austro Control · Strategische Entwicklung &amp; PMO · Sven Schirmer</div>
+      </div>
+    </div>
+    <div class="period">
+      <span class="period-label">Berichtszeitraum</span>
+      <span class="period-value" id="meta-period"></span>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-view="overview">Überblick</button>
+    <button class="tab" data-view="map">Strategy Map</button>
+    <button class="tab" data-view="bsc">Balanced Scorecard</button>
+    <button class="tab" data-view="okr">OKRs</button>
+    <button class="tab" data-view="portfolio">PMO-Portfolio</button>
+  </nav>
+</header>
+
+<main id="main"></main>
+
+<footer class="footer">
+  <p><strong>Hinweis:</strong> Dieses Dashboard ist eine Demonstration für ein Bewerbungsgespräch.
+  Alle Kennzahlen, OKRs und Projektdaten sind <strong>fiktiv</strong>, aber inhaltlich an öffentlich
+  dokumentierte strategische Themen der Austro Control angelehnt (SES2+, Aviation Strategy 2040+,
+  Dronespace, ESTC/Remote Tower, FRAW, TRAVIS, Part-IS). Kein offizielles Dokument der Austro Control GmbH.</p>
+  <p class="footer-meta">Methodik: Balanced Scorecard &amp; Strategy Map (Kaplan/Norton) als Kompass ·
+  OKR als Quartalsmotor · Portfoliosteuerung in Anlehnung an MoP/PMI (Understand–Categorize–Prioritize–Balance–Plan) ·
+  Management of Change eingebettet ins SMS (ICAO Annex 19). — Sven Schirmer, Juni 2026</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
